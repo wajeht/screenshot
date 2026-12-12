@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/go-rod/rod v0.116.2
-	github.com/mattn/go-sqlite3 v1.14.53
+	github.com/mattn/go-sqlite3 v1.14.54
 	github.com/pressly/goose/v3 v3.30.2
 )
 
