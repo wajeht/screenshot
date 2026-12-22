@@ -32,10 +32,3 @@ clean:
 
 filters:
 	@go run filter_parser.go
-
-deploy:
-	@set -a && source .env && set +a && npx caprover deploy \
-		--caproverUrl "$$CAPROVER_DOMAIN" \
-		--appToken "$$CAPROVER_APP_TOKEN" \
-		--appName "$$CAPROVER_APP_NAME" \
-		-b "$$(git rev-parse --abbrev-ref HEAD)"

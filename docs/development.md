@@ -30,7 +30,6 @@ This will build and run the Docker container with hot-reload enabled.
 | `make format` | Format Go code |
 | `make clean` | Clean up Docker containers and database files |
 | `make filters` | Regenerate blocklist from filter files |
-| `make deploy` | Deploy to production (requires .env) |
 
 ## Project Structure
 
