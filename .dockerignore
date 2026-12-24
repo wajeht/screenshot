@@ -18,7 +18,6 @@ assets/filters/*.txt
 
 # Docker files
 Dockerfile
-Dockerfile.dev
 .dockerignore
 
 # IDE files

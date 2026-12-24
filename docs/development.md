@@ -28,7 +28,7 @@ This will build and run the Docker container with hot-reload enabled.
 | `make dev` | Start development server with hot-reload |
 | `make test` | Run tests |
 | `make format` | Format Go code |
-| `make clean` | Clean up Docker containers and database files |
+| `make clean` | Remove this project's container and image |
 | `make filters` | Regenerate blocklist from filter files |
 
 ## Project Structure
@@ -46,8 +46,7 @@ screenshot/
 ├── main.go                # Main application
 ├── main_test.go           # Tests
 ├── filter_parser.go       # Blocklist parser
-├── Dockerfile             # Production Docker image
-├── Dockerfile.dev         # Development Docker image
+├── Dockerfile             # Production image, plus a dev stage
 └── Makefile               # Build commands
 ```
 
@@ -64,7 +63,7 @@ Screenshots are cached in SQLite at `./data/db.sqlite`. The database is created 
 
 To reset the database:
 ```bash
-make clean
+rm -f data/db.sqlite*
 ```
 
 ## Updating Blocklist

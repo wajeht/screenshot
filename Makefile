@@ -4,7 +4,7 @@ NAME=screenshot
 PORT=80
 
 dev:
-	@docker build -f Dockerfile.dev -t $(NAME) .
+	@docker build --target dev -t $(NAME) .
 	@docker run --rm -it --env-file .env -p $(PORT):80 -v $(PWD):/app $(NAME)
 
 up:
@@ -25,10 +25,6 @@ clean:
 	@docker ps -a --filter "ancestor=$(NAME)" -q | xargs -r docker stop || true
 	@docker ps -a --filter "ancestor=$(NAME)" -q | xargs -r docker rm || true
 	@docker rmi $(NAME) || true
-	@docker builder prune -af
-	@docker volume prune -f
-	@rm -f *.db *.sqlite *.sqlite-shm *.sqlite-wal
-	@rm -rf tmp logs
 
 filters:
 	@go run filter_parser.go
