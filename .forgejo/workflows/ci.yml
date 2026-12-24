@@ -8,26 +8,7 @@ on:
 jobs:
   check:
     name: Test and build
-    runs-on: walker
-    timeout-minutes: 30
-    container:
-      image: golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
-    steps:
-      - name: Check out the exact commit
-        run: |
-          test ! -S /var/run/docker.sock
-          git init -q
-          git remote add origin "$FORGEJO_SERVER_URL/$FORGEJO_REPOSITORY.git"
-          git -c credential.helper='!f() { echo username=x-access-token; echo "password=$FORGEJO_TOKEN"; }; f' \
-            fetch --depth=1 origin "$FORGEJO_SHA"
-          git checkout --detach FETCH_HEAD
-      - run: go test ./...
-      - name: Check Go formatting
-        run: |
-          if [ -n "$(gofmt -l .)" ]; then
-            gofmt -d .
-            exit 1
-          fi
+    uses: wajeht/workflows/.forgejo/workflows/go.yml@28b465c7b1830cdbbdd268642e5f3172f3322bd6
 
   image:
     needs: check
